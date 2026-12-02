@@ -69,7 +69,11 @@ export const toolkit = [
   {
     title: "SAP",
     tools: [
-      { name: "SAP S/4HANA", icon: "SAP" },
+      { name: "SAP BDC", icon: "SAP"},
+      { name: "SAP Datasphere", icon: "SAP" },
+      { name: "SAC", icon: "SAP" },
+      { name: "SAP BW/4HANA", icon: "SAP" },
+      { name: "SAP Joule", icon: "SAP" },
       // { name: "SAP BTP", icon: "SAP" },
       // { name: "ABAP", icon: "SAP" },
       // { name: "SAP MM / SD", icon: "SAP" },
@@ -108,6 +112,7 @@ export const toolkit = [
     tools: [
       { name: "JavaScript", icon: "JavaScript" },
       { name: "Python", icon: "Python" },
+      { name: "SQL", icon: "Database" },
       { name: "Java", icon: "Java" },
       { name: "C", icon: "C" },
       { name: "Node.js", icon: "Node.js" },
@@ -205,15 +210,16 @@ export const caseStudies = [
 ];
 
 export const certsEarned = [
+  { name: "SAP Certified Joule Studio Developer", issuer: "SAP", date: "November 21, 2026", credentialUrl: "https://www.credly.com/badges/a0ff9392-6a4d-48d1-bab8-912e8b86d531" },
   { name: "Oracle Cloud Infrastructure Certified AI Foundations Associate", issuer: "Oracle", date: "October 31, 2025", credentialUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=44DA4187269BA1C89188431CF25FFD6F3BE064A03D0477A12D0D4CA80EF6C307" },
   { name: "Oracle Cloud Infrastructure Certified Generative AI Professional", issuer: "Oracle", date: "October 29, 2025", credentialUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=3EF1B28A05BD262E82929C67405EBB0660C57D2D490A714009EC67A806D9280C" },
-  { name: "ServiceNow IT Leadership Professional Certificate", issuer: "ServiceNow with LinkedIn", date: "December 23, 2025", credentialUrl: "www.linkedin.com/learning/certificates/687f8040c3e96cb595d72cec401f1fdd8530209af983aebf18350eabbb38ff52" },
+  
 ];
 
 export const certsPlanned = [
-  { name: "Coming Soon", issuer: "SAP", date: "Target: 2026" },
-  { name: "Coming Soon", issuer: "SAP", date: "Target: 2026" },
-  { name: "Coming Soon", issuer: "SAP", date: "Target: 2027" },
+  { name: "SAP Certified - SAP Business Data Cloud", issuer: "SAP", date: "Target: 2026" },
+  { name: "SAP Certified - Data Analyst - SAP Analytics Cloud", issuer: "SAP", date: "Target: 2027" },
+  { name: "SAP Certified - Data Architect - SAP Business Data Cloud", issuer: "SAP", date: "Target: 2027" },
 ];
 
 export const emergingPerspectives = [

@@ -2,35 +2,45 @@ import { skillCategories } from "@/lib/portfolio-data";
 import { Icon } from "./Icon";
 import { Reveal, Section } from "./Reveal";
 
-const allTools = skillCategories.flatMap((cat) => cat.tools ?? []);
-const allPractices = skillCategories.flatMap((cat) => cat.practices ?? []);
+type Skill = {
+  name: string;
+  icon: string;
+  logo?: string;
+  badge?: string;
+  kind: "tool" | "practice";
+};
 
-function SkillGrid({
-  items,
-  variant,
-}: {
-  items: { name: string; icon: string }[];
-  variant: "tool" | "practice";
-}) {
+// Edit this list to choose which practices appear alongside the tools.
+const KEEP_PRACTICES = new Set([
+  "Enterprise Systems",
+  "Business Process Learning",
+  "Requirement Gathering",
+  "Problem Solving",
+  "Scrum",
+  "Kanban",
+  "Prompt Engineering",
+  "LLM Workflows",
+  "REST APIs",
+]);
+
+const allTools: Skill[] = skillCategories
+  .flatMap((cat) => cat.tools ?? [])
+  .map((t) => ({ ...(t as Omit<Skill, "kind">), kind: "tool" as const }));
+
+const allPractices: Skill[] = skillCategories
+  .flatMap((cat) => cat.practices ?? [])
+  .filter((p) => KEEP_PRACTICES.has(p.name))
+  .map((p) => ({ ...(p as Omit<Skill, "kind">), kind: "practice" as const }));
+
+const allSkills = [...allTools, ...allPractices];
+
+function SkillVisual({ item }: { item: Skill }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {items.map((item, i) => (
-        <Reveal key={item.name} delay={i * 40}>
-          <div
-            className={`glass flex h-full flex-col items-center justify-center gap-3 rounded-2xl p-5 text-center ${
-              variant === "practice" ? "text-muted-foreground" : "text-foreground"
-            }`}
-          >
-            <Icon
-              name={item.icon}
-              isBrand={variant === "tool"}
-              className={`h-9 w-9 ${variant === "practice" ? "text-muted-foreground" : "text-primary"}`}
-            />
-            <span className="text-sm font-medium leading-tight">{item.name}</span>
-          </div>
-        </Reveal>
-      ))}
-    </div>
+    <Icon
+      name={item.icon}
+      isBrand={item.kind === "tool"}
+      className="h-7 w-7 text-primary"
+    />
   );
 }
 
@@ -42,15 +52,19 @@ export function Skills() {
       title="What I bring to a delivery team."
       intro="The technologies, methods, and practices I'm building my career around."
     >
-      <div className="grid gap-10 lg:grid-cols-2">
-        <div>
-          <p className="eyebrow mb-4">Tools & Languages</p>
-          <SkillGrid items={allTools} variant="tool" />
-        </div>
-        <div>
-          <p className="eyebrow mb-4">Processes & Practices</p>
-          <SkillGrid items={allPractices} variant="practice" />
-        </div>
+      <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-3">
+        {allSkills.map((item, i) => (
+          <Reveal key={item.name} delay={i * 25}>
+            <div
+              className={`glass flex h-[92px] w-[104px] flex-col items-center justify-center gap-2 rounded-2xl px-2 text-center sm:w-[116px] ${
+                item.kind === "practice" ? "text-muted-foreground" : "text-foreground"
+              }`}
+            >
+              <SkillVisual item={item} />
+              <span className="line-clamp-2 text-xs font-medium leading-tight">{item.name}</span>
+            </div>
+          </Reveal>
+        ))}
       </div>
     </Section>
   );
